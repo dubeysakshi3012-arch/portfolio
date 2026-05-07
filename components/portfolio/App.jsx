@@ -270,7 +270,7 @@ const Hero = () => (
             style={{
               width: '100%',
               aspectRatio: '3/4',
-              backgroundImage: 'url(/assets/sakshi.jpeg)',
+              backgroundImage: 'url(/assets/sakshi.png)',
               backgroundSize: 'cover',
               backgroundPosition: 'center 20%',
               filter: 'saturate(0.92) contrast(1.02)',

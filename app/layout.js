@@ -34,10 +34,13 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${fraunces.variable} ${plusJakarta.variable} ${spaceMono.variable} ${caveat.variable}`}
     >
-      <body>
-        <div id="site-root">{children}</div>
+      <body suppressHydrationWarning>
+        <div id="site-root" suppressHydrationWarning>
+          {children}
+        </div>
       </body>
     </html>
   );
