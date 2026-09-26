@@ -27,7 +27,7 @@ const caveat = Caveat({
 
 export const metadata = {
   title: "Sakshi Dubey — Portfolio",
-  description: "Social media marketer portfolio",
+  description: "Developer & marketing manager — custom apps, websites, portfolios, social media and ads",
 };
 
 export default function RootLayout({ children }) {

@@ -453,7 +453,7 @@ export function Loader({ onComplete }) {
 
         {/* Handwritten tagline */}
         <p className={cls('ldr__tag', p >= 3 && 'on')}>
-          social media · branding · reels
+          development · design · marketing
         </p>
 
       </div>

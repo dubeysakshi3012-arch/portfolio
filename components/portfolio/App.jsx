@@ -103,6 +103,68 @@ const SectionMark = ({ num, label, kicker }) => (
   </div>
 );
 
+// ---------- ANNOUNCEMENT BAR ----------
+
+const MARQUEE_ACCENT = '#C96A32';
+
+const MARQUEE_ITEMS = [
+  <><span style={{ color: MARQUEE_ACCENT }}>⚡</span> Your Brand Called... It Needs a Better Website.</>,
+  <>Websites Starting at Just <strong style={{ color: MARQUEE_ACCENT }}>₹2,999</strong></>,
+  <>Custom Apps • Websites • Software</>,
+  <>Ads That Actually <span style={{ color: MARQUEE_ACCENT }}>Convert</span></>,
+  <>Social Media That Actually <span style={{ color: MARQUEE_ACCENT }}>Grows</span></>,
+  <>Let&apos;s Build Something <span style={{ color: MARQUEE_ACCENT }}>Crazy</span>.</>,
+  <><span style={{ color: MARQUEE_ACCENT }}>Free</span> Consultation Available</>,
+];
+
+const MarqueeSequence = ({ copyKey, ariaHidden }) => (
+  <span aria-hidden={ariaHidden} style={{ display: 'inline-flex', alignItems: 'center' }}>
+    {MARQUEE_ITEMS.map((item, i) => (
+      <span key={`${copyKey}-${i}`} style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <span style={{ padding: '0 16px' }}>{item}</span>
+        <span
+          className="marquee-sep"
+          style={{
+            color: MARQUEE_ACCENT,
+            textShadow: '0 0 6px rgba(201,106,50,0.65), 0 0 14px rgba(201,106,50,0.35)',
+            animationDelay: `${(i * 0.37) % 2.6}s`,
+          }}
+        >
+          ✦
+        </span>
+      </span>
+    ))}
+  </span>
+);
+
+const AnnouncementBar = () => (
+  <div
+    className="marquee-outer"
+    style={{
+      height: 32,
+      display: 'flex',
+      alignItems: 'center',
+      background: 'linear-gradient(90deg, #1A0F09 0%, #2A160B 50%, #1A0F09 100%)',
+      borderBottom: '1px solid rgba(201,106,50,0.3)',
+    }}
+  >
+    <div
+      className="marquee-track"
+      style={{
+        fontFamily: 'var(--font-sans)',
+        fontWeight: 700,
+        fontSize: 10,
+        letterSpacing: '0.09em',
+        textTransform: 'uppercase',
+        color: '#F8F1E8',
+      }}
+    >
+      <MarqueeSequence copyKey="a" />
+      <MarqueeSequence copyKey="b" ariaHidden="true" />
+    </div>
+  </div>
+);
+
 // ---------- HERO ----------
 
 const Hero = () => (
@@ -135,7 +197,7 @@ const Hero = () => (
         }}
       >
         <span style={{ width: 8, height: 8, borderRadius: 999, background: 'var(--accent)', display: 'inline-block' }} />
-        Editor's pick
+        Creative studio
       </span>
       <span
         style={{
@@ -146,7 +208,7 @@ const Hero = () => (
           whiteSpace: 'nowrap',
         }}
       >
-        crafted for scroll-stopping brands
+        designed to be remembered
       </span>
     </div>
 
@@ -166,21 +228,21 @@ const Hero = () => (
           style={{
             fontFamily: 'var(--font-serif)',
             fontWeight: 400,
-            fontSize: 'clamp(56px, 7.2vw, 116px)',
+            fontSize: 'clamp(40px, 4.9vw, 88px)',
             lineHeight: 0.94,
             letterSpacing: '-0.02em',
             margin: 0,
             color: 'var(--ink)',
           }}
         >
-          Stories that{' '}
+          Built for{' '}
           <em style={{ fontStyle: 'italic', color: 'var(--accent)' }}>
-            scroll,
+            clicks.
           </em>
           <br />
-          brands that{' '}
+          Designed for{' '}
           <span style={{ position: 'relative', display: 'inline-block' }}>
-            stick.
+            growth.
             <svg
               viewBox="0 0 240 18"
               style={{
@@ -212,10 +274,10 @@ const Hero = () => (
             marginTop: 36,
           }}
         >
-          I'm <strong style={{ color: 'var(--ink)', fontWeight: 600 }}>Sakshi Dubey</strong> — a social
-          media marketer based in Ghaziabad, India. I help small brands sound
-          like themselves online: through copy, content calendars, and reels
-          that don't feel like ads.
+          I'm <strong style={{ color: 'var(--ink)', fontWeight: 600 }}>Sakshi Dubey</strong> based
+          in Ghaziabad, India. I build custom apps, software, websites, and
+          portfolios and help brands run their social media and ads across
+          Facebook, Google, and beyond.
         </p>
 
         {/* meta row */}
@@ -247,6 +309,85 @@ const Hero = () => (
         <div style={{ display: 'flex', gap: 14, marginTop: 40 }}>
           <a href="#pricing" style={primaryBtnStyle}>See pricing →</a>
           <a href="#work" style={ghostBtnStyle}>Browse work</a>
+        </div>
+
+        <div
+          style={{
+            display: 'inline-flex',
+            flexDirection: 'column',
+            gap: 12,
+            marginTop: 20,
+            padding: '22px 26px',
+            background: 'linear-gradient(135deg, rgba(224,112,64,0.14), rgba(224,112,64,0.05))',
+            border: '1.5px solid var(--accent)',
+            borderRadius: 16,
+            maxWidth: '100%',
+          }}
+        >
+          <span
+            style={{
+              fontFamily: 'var(--font-sans)',
+              fontWeight: 700,
+              fontSize: 12,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: 'var(--accent)',
+            }}
+          >
+            ✶ Website Offer
+          </span>
+          <span
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: 25,
+              fontWeight: 500,
+              letterSpacing: '-0.01em',
+              color: 'var(--ink)',
+            }}
+          >
+            Custom Websites Starting At Just ₹2,999
+          </span>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 4 }}>
+            <a
+              href="https://wa.me/917500673358"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '12px 22px',
+                background: 'var(--ink)',
+                color: 'var(--paper)',
+                borderRadius: 999,
+                textDecoration: 'none',
+                fontFamily: 'var(--font-sans)',
+                fontWeight: 600,
+                fontSize: 13,
+              }}
+            >
+              WhatsApp us →
+            </a>
+            <a
+              href="mailto:dubeysakshi3012@gmail.com"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '11px 22px',
+                background: 'transparent',
+                color: 'var(--ink)',
+                border: '1.5px solid var(--rule)',
+                borderRadius: 999,
+                textDecoration: 'none',
+                fontFamily: 'var(--font-sans)',
+                fontWeight: 600,
+                fontSize: 13,
+              }}
+            >
+              Email for details →
+            </a>
+          </div>
         </div>
       </div>
 
@@ -311,9 +452,9 @@ const Hero = () => (
           currently working as
           <br />
           <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 18 }}>
-            Social Media Manager
+            Web &amp; App Developer
           </span>{' '}
-          + Reels Editor ✶
+          + Marketing ✶
           <Tape style={{ top: -14, right: 24 }} color="rgba(255,255,255,0.7)" rotate={8} width={70} />
         </div>
 
@@ -390,46 +531,28 @@ const ghostBtnStyle = {
 
 const projects = [
   {
-    title: 'Maati & Co.',
-    tag: 'Pottery studio · Instagram launch',
-    metric: '+312% reach',
-    swatch: ['#c8623b', '#f0d8b8', '#3a2c1e'],
-    kind: 'Social',
+    title: 'Pure India Organics',
+    tag: 'D2C wellness brand · Website + storefront',
+    metric: 'Live on Web & Amazon',
+    image: '/work/pure-india-organics.jpg',
+    kind: 'Website',
+    href: 'https://pureindiaorganics.com/',
   },
   {
-    title: 'Loop Coffee',
-    tag: 'Café · Reel campaign',
-    metric: '48k organic views',
-    swatch: ['#5a7a4a', '#e8e2cf', '#1f2a18'],
-    kind: 'Reels',
+    title: 'Busiman',
+    tag: 'Office management app · Product website',
+    metric: '100% free, live product',
+    image: '/work/busiman.jpg',
+    kind: 'Website',
+    href: 'https://busiman.org',
   },
   {
-    title: 'Noor Skincare',
-    tag: 'D2C beauty · Content calendar',
-    metric: '6.2% ER',
-    swatch: ['#d8b4c8', '#f5ecdf', '#3a1f30'],
-    kind: 'Strategy',
-  },
-  {
-    title: 'Studio Aalap',
-    tag: 'Indie label · Artist rollout',
-    metric: '1.4k saves / post',
-    swatch: ['#2a3a6a', '#e8d8b0', '#c98a2e'],
-    kind: 'Reels',
-  },
-  {
-    title: 'Plot No. 14',
-    tag: 'Bakery · Brand voice + grid',
-    metric: '+2.1k followers',
-    swatch: ['#8a4a2a', '#f0e2c4', '#2a1a10'],
-    kind: 'Strategy',
-  },
-  {
-    title: 'Auro Yoga',
-    tag: 'Wellness · Reels series',
-    metric: '92% completion',
-    swatch: ['#3a6a6a', '#e8e8d8', '#c8a868'],
-    kind: 'Reels',
+    title: 'Kai',
+    tag: 'AI social agent for LinkedIn · SaaS product site',
+    metric: 'Live · 14-day free trial',
+    image: '/work/kai-labs.jpg',
+    kind: 'Website',
+    href: 'https://labs.busiman.org',
   },
 ];
 
@@ -437,8 +560,9 @@ const ProjectCard = ({ p, i }) => {
   const tilt = [(-1.2), 0.8, -0.6, 1.4, -0.4, 0.6][i % 6];
   return (
     <a
-      href="#"
-      onClick={(e) => e.preventDefault()}
+      href={p.href || '#'}
+      target={p.href ? '_blank' : undefined}
+      rel={p.href ? 'noopener noreferrer' : undefined}
       style={{
         position: 'relative',
         background: '#fdfcf7',
@@ -459,47 +583,33 @@ const ProjectCard = ({ p, i }) => {
         e.currentTarget.style.boxShadow = '0 12px 24px -16px rgba(40,30,20,0.25), 0 1px 2px rgba(0,0,0,0.05)';
       }}
     >
-      {/* swatch artwork */}
+      {/* site screenshot */}
       <div
         style={{
           width: '100%',
           aspectRatio: '4/5',
-          background: p.swatch[1],
+          backgroundImage: `url(${p.image})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'top center',
+          backgroundColor: 'var(--paper-2)',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
-        {/* abstract composition unique per project */}
         <div
           style={{
             position: 'absolute',
-            inset: 0,
-            background: `radial-gradient(circle at 30% 60%, ${p.swatch[0]} 0%, ${p.swatch[0]} 28%, transparent 28.5%)`,
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            right: '18%',
-            top: '14%',
-            width: '34%',
-            height: '34%',
-            background: p.swatch[2],
-            transform: `rotate(${(i * 13) % 30 - 8}deg)`,
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            left: '12%',
-            bottom: '10%',
+            left: 12,
+            bottom: 12,
             fontFamily: 'var(--font-sans)',
             fontWeight: 700,
             fontSize: 10,
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
-            color: p.swatch[2],
-            mixBlendMode: 'multiply',
+            color: '#fdfcf7',
+            background: 'rgba(20,16,10,0.6)',
+            padding: '5px 9px',
+            borderRadius: 4,
           }}
         >
           № {String(i + 1).padStart(2, '0')} / {p.kind}
@@ -550,15 +660,11 @@ const ProjectCard = ({ p, i }) => {
 };
 
 const Work = () => {
-  const [filter, setFilter] = useState('All');
-  const tags = ['All', 'Strategy', 'Social', 'Reels'];
-  const filtered = filter === 'All' ? projects : projects.filter((p) => p.kind === filter);
-
   return (
     <section id="work" style={{ padding: '80px 64px', background: 'var(--paper)' }} data-screen-label="02 Work">
       <SectionMark num="02" label="Selected Work" kicker="a clipping file" />
 
-      <div data-mobile-section-head style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 48 }}>
+      <div data-mobile-section-head style={{ marginBottom: 48 }}>
         <h2
           style={{
             fontFamily: 'var(--font-serif)',
@@ -570,32 +676,8 @@ const Work = () => {
             maxWidth: 720,
           }}
         >
-          Six little brands I've helped find their voice.
+          Three real launches, live on the internet right now.
         </h2>
-
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {tags.map((t) => (
-            <button
-              key={t}
-              onClick={() => setFilter(t)}
-              style={{
-                background: filter === t ? 'var(--ink)' : 'var(--paper-2)',
-                color: filter === t ? 'var(--paper)' : 'var(--ink)',
-                border: 'none',
-                padding: '9px 18px',
-                fontFamily: 'var(--font-sans)',
-                fontWeight: 600,
-                fontSize: 12,
-                letterSpacing: '0.04em',
-                cursor: 'pointer',
-                borderRadius: 999,
-                transition: 'background 0.18s, color 0.18s',
-              }}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
       </div>
 
       <div
@@ -606,7 +688,7 @@ const Work = () => {
           gap: '64px 40px',
         }}
       >
-        {filtered.map((p, i) => (
+        {projects.map((p, i) => (
           <ProjectCard key={p.title} p={p} i={i} />
         ))}
       </div>
@@ -642,18 +724,18 @@ const RETAINER = {
     // Instagram + Facebook
     [
       {
-        price: '8,000',
+        price: '7,999',
         bullets: ['12 posts · 4 reels', 'Same content on both', 'Monthly report'],
         note: 'Organic only — no paid ads',
         ad: null,
       },
       {
-        price: '15,000',
+        price: '14,999',
         bullets: ['20 IG + 20 FB posts', '8 reels · Stories · Strategy', 'Weekly report'],
         ad: { spend: '4,000', notes: ['IG ~20,000 impressions · CPM ₹100', 'FB ~200,000 impressions · CPM ₹10', '~220,000 total combined impressions'] },
       },
       {
-        price: '26,000',
+        price: '25,999',
         bullets: ['28 IG + 28 FB posts', '12 reels · Daily stories', 'Competitor audit · Weekly report'],
         ad: { spend: '9,000', notes: ['IG ~45,000 · FB ~450,000 impressions', '~495,000 total combined impressions'] },
       },
@@ -681,31 +763,31 @@ const RETAINER = {
 
 const DEV = {
   Websites: [
-    { kind: 'Personal Portfolio', tag: 'Freelancers, students, creators', rows: [['Basic', '3,000'], ['Animated', '7,000'], ['Premium', '12,000']] },
-    { kind: 'Business Landing Page', tag: 'Local businesses, startups', rows: [['Simple', '8,000'], ['Animated', '15,000'], ['+ Lead forms', '20,000']] },
-    { kind: 'E-Commerce Store', tag: 'Sell products online', rows: [['Basic shop', '20,000'], ['Full store', '40,000'], ['Custom + CRM', '70,000+']] },
-    { kind: 'Blog / News Site', tag: 'Writers, publications', rows: [['Standard', '10,000'], ['Custom CMS', '18,000']] },
+    { kind: 'Personal Portfolio', tag: 'Freelancers, students, creators', rows: [['Basic', '2,999'], ['Animated', '6,999'], ['Premium', '11,999']] },
+    { kind: 'Business Landing Page', tag: 'Local businesses, startups', rows: [['Simple', '7,999'], ['Animated', '14,999'], ['+ Lead forms', '19,999']] },
+    { kind: 'E-Commerce Store', tag: 'Sell products online', rows: [['Basic shop', '19,999'], ['Full store', '39,999'], ['Custom + CRM', '70,000+']] },
+    { kind: 'Blog / News Site', tag: 'Writers, publications', rows: [['Standard', '9,999'], ['Custom CMS', '17,999']] },
   ],
   'Mobile Apps': [
-    { kind: 'Booking App', tag: 'Salons, clinics, tutors', rows: [['Basic MVP', '40,000'], ['With payments', '70,000'], ['Full featured', '1,20,000']] },
-    { kind: 'Delivery / Food App', tag: 'Restaurants, grocery, logistics', rows: [['Single vendor', '60,000'], ['Multi vendor', '1,50,000'], ['Full clone', '2,50,000+']] },
-    { kind: 'Education / Quiz App', tag: 'Ed-tech, coaching institutes', rows: [['Basic', '30,000'], ['Video + tests', '70,000']] },
-    { kind: 'Social / Community App', tag: 'Communities, niche networks', rows: [['Basic feed', '80,000'], ['Chat + posts', '1,50,000']] },
+    { kind: 'Booking App', tag: 'Salons, clinics, tutors', rows: [['Basic MVP', '39,999'], ['With payments', '69,999'], ['Full featured', '1,20,000']] },
+    { kind: 'Delivery / Food App', tag: 'Restaurants, grocery, logistics', rows: [['Single vendor', '59,999'], ['Multi vendor', '1,50,000'], ['Full clone', '2,50,000+']] },
+    { kind: 'Education / Quiz App', tag: 'Ed-tech, coaching institutes', rows: [['Basic', '29,999'], ['Video + tests', '69,999']] },
+    { kind: 'Social / Community App', tag: 'Communities, niche networks', rows: [['Basic feed', '79,999'], ['Chat + posts', '1,50,000']] },
   ],
   'Custom Software': [
-    { kind: 'Admin Dashboard / ERP', tag: 'Inventory, HR, billing, reports', rows: [['Basic dashboard', '25,000'], ['Full ERP modules', '80,000'], ['Enterprise', '2,00,000+']] },
+    { kind: 'Admin Dashboard / ERP', tag: 'Inventory, HR, billing, reports', rows: [['Basic dashboard', '24,999'], ['Full ERP modules', '79,999'], ['Enterprise', '2,00,000+']] },
     { kind: 'SaaS Product', tag: 'Subscriptions, multi-tenant', rows: [['MVP launch', '1,00,000'], ['Full product', '2,50,000+']] },
-    { kind: 'Automation / Bot', tag: 'WhatsApp bot, scraper, scheduler', rows: [['Single workflow', '8,000'], ['Multi-step system', '25,000']] },
+    { kind: 'Automation / Bot', tag: 'WhatsApp bot, scraper, scheduler', rows: [['Single workflow', '7,999'], ['Multi-step system', '24,999']] },
   ],
 };
 
 const ADDONS = [
-  { name: 'Logo design', desc: '2 concepts, 3 revisions', price: '2,500' },
-  { name: 'SEO setup', desc: 'On-page, meta, speed', price: '4,000' },
-  { name: 'Domain + hosting', desc: '1 year, managed', price: '3,000' },
+  { name: 'Logo design', desc: '2 concepts, 3 revisions', price: '2,499' },
+  { name: 'SEO setup', desc: 'On-page, meta, speed', price: '3,999' },
+  { name: 'Domain + hosting', desc: '1 year, managed', price: '2,999' },
   { name: 'Rush delivery', desc: 'Half the standard time', price: '+30%' },
-  { name: 'Monthly maintenance', desc: 'Updates, backups, fixes', price: '2,000/mo' },
-  { name: 'Extra revision round', desc: 'Beyond plan limit', price: '500' },
+  { name: 'Monthly maintenance', desc: 'Updates, backups, fixes', price: '1,999/mo' },
+  { name: 'Extra revision round', desc: 'Beyond plan limit', price: '499' },
 ];
 
 // ── Trial Pack ──
@@ -981,24 +1063,25 @@ const DevTabs = () => {
       </div>
 
       {/* tab bar */}
-      <div data-mobile-tabs style={{ display: 'flex', gap: 0, marginBottom: 32, borderBottom: '1px solid var(--rule)',overflowY: 'hidden' }}>
+      <div role="tablist" data-mobile-tabs style={{ display: 'flex', gap: 8, marginBottom: 32, overflowY: 'hidden' }}>
         {Object.keys(DEV).map((k) => (
           <button
             key={k}
+            role="tab"
+            aria-selected={tab === k}
             onClick={() => setTab(k)}
             style={{
-              background: 'transparent',
-              color: tab === k ? 'var(--ink)' : 'var(--ink-soft)',
-              border: 'none',
-              borderBottom: tab === k ? '2px solid var(--ink)' : '2px solid transparent',
-              padding: '12px 24px',
-              marginBottom: -1,
+              background: tab === k ? 'var(--ink)' : 'transparent',
+              color: tab === k ? 'var(--paper)' : 'var(--ink)',
+              border: '1px solid ' + (tab === k ? 'var(--ink)' : 'var(--rule)'),
+              padding: '10px 20px',
               fontFamily: 'var(--font-mono)',
               fontSize: 10,
-              letterSpacing: '0.22em',
+              letterSpacing: '0.18em',
               textTransform: 'uppercase',
               cursor: 'pointer',
-              transition: 'color 0.15s',
+              borderRadius: 999,
+              transition: 'all 0.18s ease',
               whiteSpace: 'nowrap',
             }}
           >
@@ -1185,7 +1268,7 @@ const Contact = () => {
           <div style={{ marginTop: 56, display: 'grid', gap: 22 }}>
             <ContactRow label="Whatsapp" value="+91 75006 73358" href="https://wa.me/917500673358" />
             <ContactRow label="Instagram" value="@brand.with.sakshi" href="https://instagram.com/brand.with.sakshi" />
-            <ContactRow label="Email" value="hello@sakshi.studio" href="mailto:hello@sakshi.studio" />
+            <ContactRow label="Email" value="dubeysakshi3012@gmail.com" href="mailto:dubeysakshi3012@gmail.com" />
             <ContactRow label="LinkedIn" value="/in/sakshi-dubey" href="#" />
           </div>
 
@@ -1549,8 +1632,9 @@ const App = () => {
           willChange: loaded ? 'auto' : 'opacity, filter',
         }}
       >
+        <AnnouncementBar />
         <Hero />
-        {/* <Work /> */}
+        <Work />
         <Pricing />
         <Contact />
       </div>
